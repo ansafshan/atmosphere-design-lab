@@ -1,65 +1,86 @@
-import Image from "next/image";
+'use client';
+import Link from 'next/link';
+import { useEffect } from 'react';
 
 export default function Home() {
+  useEffect(() => {
+    // Setup Intersection Observer to trigger animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            // Optional: Stop observing once animated
+            // observer.unobserve(entry.target); 
+          }
+        });
+      },
+      { threshold: 0.1 } // Triggers when 10% of the item is visible
+    );
+
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      elements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <section className="hero" style={{ height: '100vh', minHeight: '700px', display: 'flex', alignItems: 'center', position: 'relative', overflow: 'hidden', backgroundColor: '#000' }}>
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80" alt="Modern Architecture Exterior" className="hero-image" style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0, opacity: 0.6 }} />
+        <div className="container">
+          <div className="hero-content animate-on-scroll" style={{ position: 'relative', zIndex: 1, color: '#FFFFFF', maxWidth: '900px' }}>
+            <h1 style={{ color: '#FFFFFF' }}>Designing Spaces That Breathe.</h1>
+            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '1.25rem', maxWidth: '600px' }}>We balance rigorous structural logic with material warmth to deliver a polished presence that elevates the human experience.</p>
+            <div style={{ marginTop: '2rem' }}>
+              <Link href="/portfolio" className="btn">View Portfolio</Link>
+              <Link href="/about" className="btn btn-outline" style={{ marginLeft: '1rem', color: '#fff', borderColor: '#fff' }}>Our Studio</Link>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="section-padding">
+        <div className="container grid-2-asymmetric">
+          <div className="animate-on-scroll">
+            <h2 style={{ marginBottom: '2rem' }}>A contemporary approach to spatial expression.</h2>
+            <p>Our philosophy is grounded in the careful orchestration of light, mass, and negative space. We believe that architecture must respond directly to its environmental context, utilizing soft neutral tones and grid-based layouts to create environments of profound calm.</p>
+            <Link href="/about" className="btn" style={{ marginTop: '1rem' }}>Discover Our Story</Link>
+          </div>
+          <div className="animate-on-scroll delay-1">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Architectural Detail" style={{ marginTop: '10px', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-soft)' }} />
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="section-padding" style={{ backgroundColor: 'var(--color-surface)' }}>
+        <div className="container">
+          <div className="animate-on-scroll" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '4rem' }}>
+            <h2>Selected Works</h2>
+            <Link href="/portfolio" style={{ textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600, borderBottom: '1px solid currentColor', paddingBottom: '4px' }}>View All Projects</Link>
+          </div>
+
+          <div className="grid-2">
+            <Link href="/portfolio/project-detail" className="portfolio-item animate-on-scroll">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80" alt="The Glass Pavilion" className="portfolio-image" />
+              <div className="portfolio-overlay">
+                <h3>The Glass Pavilion</h3>
+                <p>Residential / 2025</p>
+              </div>
+            </Link>
+
+            <Link href="/portfolio/project-detail" className="portfolio-item animate-on-scroll delay-1" style={{ transform: 'translateY(40px)' }}>
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Oakhaven Estate" className="portfolio-image" />
+              <div className="portfolio-overlay">
+                <h3>Oakhaven Estate</h3>
+                <p>Interior Architecture / 2024</p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
